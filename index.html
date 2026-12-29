@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Roadreel · Turn your year of travel into a cinematic video</title>
-<meta name="description" content="Turn your Google Maps Timeline or tapped map trips into a cinematic 9:16 travel reel for WhatsApp Status, Instagram Reels, and Facebook. Private — runs in your browser.">
+<meta name="description" content="Create cinematic travel videos from your Google Maps Timeline or manually selected trips. Timeline processing happens in your browser; external map and optional routing services may receive location information.">
 <meta name="theme-color" content="#070a0f">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta property="og:type" content="website">
@@ -77,7 +77,7 @@
       </div>
       <p class="private">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        Private by design — your Timeline file never leaves your device.
+        Your Timeline file stays on your device. Map tiles and optional road routing use external services and may receive location information.
       </p>
     </div>
 
@@ -232,7 +232,11 @@
       <label>Year<select id="year"></select></label>
       <label class="check field-check"><input type="checkbox" id="local"> Include local travel</label>
     </div>
-    <label class="check"><input type="checkbox" id="roads"> Follow roads across gaps <small>(sends only the gap end points to the free OSRM demo server)</small></label>
+   <label class="check">
+    <input type="checkbox" id="pRoads">
+    Follow roads
+    <small>(sends these points to the free OSRM demo server)</small>
+</label>
     <div class="trips-toolbar">
       <p class="hint">Untick a trip to leave it out. Tap any trip name to rename it.</p>
       <button class="btn small with-icon" id="addAnotherTrip" type="button">

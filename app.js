@@ -98,11 +98,32 @@
 
   function rebuild() {
     if (!file) return;
+
     stop();
-    auto = Data.trips(file.pts, file.stays, year(), $('local').checked);
-    say(auto.length ? `Found ${auto.length} trips.` : 'No trips found for this year. Use the 12-month planner below to add them.');
-    show(); nameTrips();
-  }
+
+    auto = Data.trips(
+        file.pts,
+        file.stays,
+        year(),
+        $('local').checked
+    );
+
+    // Use local date-based names instead of looking up places.
+    auto.forEach(t => {
+        if (t.auto) {
+            t.name = `Trip · ${t.date}`;
+            t.auto = false;
+        }
+    });
+
+    say(
+        auto.length
+            ? `Found ${auto.length} trips.`
+            : 'No trips found for this year. Use the 12-month planner below to add them.'
+    );
+
+    show();
+}
 
   async function load(f) {
     if (!f) return;
@@ -313,7 +334,7 @@
       $('video').src = url; $('download').href = url; $('download').download = result.name;
       $('result').classList.remove('hidden'); $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
       say(out.warn, 'shareHelp');
-      count(s);
+  
     } catch (e) { console.error(e); say(`Could not create the video: ${e.message}`, 'studioStatus'); }
     finally { lock(false); bar.classList.add('hidden'); wake?.release(); }
   };
@@ -694,8 +715,7 @@
       ctx.fillStyle = '#c2d0e2';
       ctx.font = '500 21px RR, system-ui, sans-serif';
       ctx.fillText('Import Google Maps Timeline or pin 12 months of trips.', lx, 426);
-      ctx.fillText('100% private — creates your MP4 right in the browser.', lx, 456);
-
+     ctx.fillText('Created in your browser — your Timeline file stays local.', lx, 456);
       const ctaText = `Visit  ${displayHost}  →`;
       ctx.font = '800 19px RR, system-ui, sans-serif';
       const tw = ctx.measureText(ctaText).width;
