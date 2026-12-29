@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roadreel · Turn your year of travel into a cinematic video</title>
+<meta name="description" content="Turn your Google Maps Timeline or tapped map trips into a cinematic 9:16 travel reel for WhatsApp Status, Instagram Reels, and Facebook. Private — runs in your browser.">
+<meta name="theme-color" content="#070a0f">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Roadreel · Turn your year of travel into a cinematic reel">
+<meta property="og:description" content="Import your Google Maps Timeline or tap trips on the map to create a 9:16 travel video. Private by design — your file stays on your device.">
+<meta property="og:image" content="assets/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roadreel · Turn your year of travel into a cinematic reel">
+<meta name="twitter:description" content="Make a 9:16 travel video from your Google Maps Timeline or map pins. Runs privately in your browser.">
+<meta name="twitter:image" content="assets/og-share.jpg">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient-bg" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="hero-photo" aria-hidden="true"></div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <canvas id="heroArt" aria-hidden="true"></canvas>
+
+  <nav class="topbar" aria-label="Main navigation">
+    <a class="brand-lockup" href="#" aria-label="Roadreel home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#rrBg)" stroke="url(#rrRim)" stroke-width="2"/>
+          <rect x="11" y="13" width="42" height="38" rx="9" stroke="#fff" stroke-opacity=".14" stroke-width="1.5"/>
+          <circle cx="16.5" cy="19.5" r="1.4" fill="#f2b85c" fill-opacity=".75"/>
+          <circle cx="16.5" cy="25.5" r="1.4" fill="#fff" fill-opacity=".22"/>
+          <circle cx="47.5" cy="38.5" r="1.4" fill="#fff" fill-opacity=".22"/>
+          <circle cx="47.5" cy="44.5" r="1.4" fill="#4ec5d4" fill-opacity=".65"/>
+          <path d="M17.5 50C15.5 39 34 38 36.5 27.5C38 20.5 31 18.5 29 14" stroke="url(#rrRoad)" stroke-width="5.2" stroke-linecap="round"/>
+          <path d="M20.5 46.5C20.5 40 29.5 38.5 33 32.5" stroke="#070a0f" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3.5 4" stroke-opacity=".85"/>
+          <circle cx="42.5" cy="17.5" r="7.5" fill="#f2b85c" fill-opacity=".2"/>
+          <circle cx="42.5" cy="17.5" r="4.6" fill="url(#rrSun)"/>
+          <circle cx="42.5" cy="17.5" r="1.8" fill="#0b1018"/>
+          <defs>
+            <linearGradient id="rrBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#141d2a"/><stop offset="1" stop-color="#070a0f"/></linearGradient>
+            <linearGradient id="rrRim" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#f2b85c" stop-opacity=".88"/><stop offset=".55" stop-color="#4ec5d4" stop-opacity=".45"/><stop offset="1" stop-color="#f2b85c" stop-opacity=".25"/></linearGradient>
+            <linearGradient id="rrRoad" x1="12" y1="54" x2="48" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#4ec5d4"/><stop offset=".52" stop-color="#f4f6f9"/><stop offset="1" stop-color="#f2b85c"/></linearGradient>
+            <linearGradient id="rrSun" x1="40" y1="10" x2="50" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe1a3"/><stop offset="1" stop-color="#e89b35"/></linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>ROADREEL</strong>
+        <small>TRAVEL FILM STUDIO</small>
+      </span>
+    </a>
+
+    <div class="nav-links">
+      <a class="nav-link" href="#share">Share</a>
+      <a class="nav-cta" href="#start">Create film <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+    </div>
+  </nav>
+
+  <div class="hero-grid">
+    <div class="hero-content">
+      <p class="eyebrow">Google Maps Timeline &nbsp;·&nbsp; 9:16 Vertical Film</p>
+      <h1>Your year,<br><span>in motion.</span></h1>
+      <p class="lead">Every winding highway, weekend stop, and unforgettable escape — turned into a cinematic travel reel straight from your Timeline file or pinned map trips.</p>
+      <div class="hero-actions">
+        <a class="btn primary hero-button" href="#start">
+          Create my travel film
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn ghost" href="#share">Preview share card</a>
+      </div>
+      <p class="private">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Private by design — your Timeline file never leaves your device.
+      </p>
+    </div>
+
+    <div class="hero-showcase" aria-hidden="true">
+      <div class="showcase-glow"></div>
+      <figure class="phone-frame">
+        <div class="phone-screen">
+          <img src="assets/reel-hills.jpg" alt="" loading="eager">
+          <div class="phone-scrim"></div>
+          <svg class="phone-route" viewBox="0 0 270 480" fill="none">
+            <path class="route-glow" d="M148 368 C178 328, 178 288, 114 268 C110 232, 178 202, 168 166 C158 148, 128 146, 108 142" stroke="#f2b85c" stroke-width="11" stroke-linecap="round" opacity=".32"/>
+            <path class="route-path" d="M148 368 C178 328, 178 288, 114 268 C110 232, 178 202, 168 166 C158 148, 128 146, 108 142" stroke="url(#heroRouteGrad)" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="148" cy="368" r="6" fill="#4ec5d4" stroke="#fff" stroke-width="2"/>
+            <circle cx="108" cy="142" r="12" fill="#f2b85c" opacity=".28" class="pin-pulse"/>
+            <circle cx="108" cy="142" r="6" fill="#f2b85c" stroke="#fff" stroke-width="2"/>
+            <defs>
+              <linearGradient id="heroRouteGrad" x1="148" y1="368" x2="108" y2="142" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4ec5d4"/>
+                <stop offset=".5" stop-color="#f4f6f9"/>
+                <stop offset="1" stop-color="#f2b85c"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="phone-top">
+            <span class="phone-kicker">SAMPLE REEL</span>
+            <strong>1,420 <span>km</span></strong>
+          </div>
+          <div class="phone-bottom">
+            <div class="phone-meta">
+              <b>Hill Country Loop</b>
+              <span>4 trips · 60 s MP4</span>
+            </div>
+            <div class="phone-bars">
+              <i class="is-teal"></i><i class="is-amber"></i><i class="is-amber"></i><i></i>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <div class="showcase-tag">
+        <span class="tag-dot"></span>
+        <div>
+          <b>Reels · Status · Stories</b>
+          <small>1080 × 1920 cinematic export</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="start">
+  <!-- Section 1: Add your travels -->
+  <section class="card card-studio" aria-labelledby="step1Title">
+    <div class="card-head">
+      <div>
+        <p class="step-label">Step 01</p>
+        <h2 id="step1Title">Add your travels</h2>
+      </div>
+      <span class="privacy-chip">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        On-device only
+      </span>
+    </div>
+
+    <div class="studio-split">
+      <div class="studio-primary">
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept=".json,.gpx,application/json">
+          <span class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </span>
+          <strong>Choose or drop your Timeline file</strong>
+          <span class="drop-sub">Select exported location data to auto-build your year</span>
+          <span class="format-chips" aria-hidden="true">
+            <i>Timeline.json</i><i>location-history.json</i><i>.GPX</i>
+          </span>
+        </label>
+
+        <div class="row action-row">
+          <button class="btn with-icon" id="addTrip" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Add a trip on the map
+          </button>
+          <button class="btn with-icon" id="demo" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            Try a demo
+          </button>
+        </div>
+        <p id="status" class="status" role="status"></p>
+      </div>
+
+      <aside class="studio-guide" aria-label="Quick workflow and export help">
+        <div class="mini-steps">
+          <div class="mini-step">
+            <span>01</span>
+            <div>
+              <b>Import or pin routes</b>
+              <p>Upload your Google Maps Timeline or tap stops directly on the map.</p>
+            </div>
+          </div>
+          <div class="mini-step">
+            <span>02</span>
+            <div>
+              <b>Style your film</b>
+              <p>Pick a map theme, soundtrack, title, and ideal clip length.</p>
+            </div>
+          </div>
+          <div class="mini-step">
+            <span>03</span>
+            <div>
+              <b>Export &amp; share</b>
+              <p>Render a crisp 9:16 MP4 ready for WhatsApp, Instagram &amp; Facebook.</p>
+            </div>
+          </div>
+        </div>
+
+        <details class="guide-details">
+          <summary>
+            <span>How do I get my Timeline file?</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="guide-body">
+            <p><b>Android:</b> Settings → Location → Location services → Timeline → Export Timeline data.</p>
+            <p><b>iPhone:</b> Google Maps → your photo → Your Timeline → ⋯ → Location and privacy settings → Export Timeline data.</p>
+            <p class="guide-note">Menu names differ slightly between phone versions.</p>
+          </div>
+        </details>
+      </aside>
+    </div>
+
+    <div class="month-planner" id="monthPlanner">
+      <div class="month-planner-head">
+        <div>
+          <h3>Your year of trips</h3>
+          <p>Create a trip, choose its month, and add your route. Months without trips stay out of this list.</p>
+        </div>
+        <span class="meta-badge" id="monthCount">0 trips added</span>
+      </div>
+      <div class="month-grid" id="monthGrid" role="list" aria-label="Saved trips by month"></div>
+    </div>
+  </section>
+
+  <!-- Section 2: Check your trips (shown when data loaded) -->
+  <section class="card hidden" id="tripsCard" aria-labelledby="step2Title">
+    <div class="card-head">
+      <div>
+        <p class="step-label">Step 02</p>
+        <h2 id="step2Title">Check your trips</h2>
+      </div>
+      <span class="meta-badge" id="tripsCount">0 trips</span>
+    </div>
+    <div class="row two">
+      <label>Year<select id="year"></select></label>
+      <label class="check field-check"><input type="checkbox" id="local"> Include local travel</label>
+    </div>
+    <label class="check"><input type="checkbox" id="roads"> Follow roads across gaps <small>(sends only the gap end points to the free OSRM demo server)</small></label>
+    <div class="trips-toolbar">
+      <p class="hint">Untick a trip to leave it out. Tap any trip name to rename it.</p>
+      <button class="btn small with-icon" id="addAnotherTrip" type="button">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add another trip
+      </button>
+    </div>
+    <ul id="trips"></ul>
+  </section>
+
+  <!-- Section 3: Make it yours (shown when trips selected) -->
+  <section class="card hidden" id="styleCard" aria-labelledby="step3Title">
+    <div class="card-head">
+      <div>
+        <p class="step-label">Step 03</p>
+        <h2 id="step3Title">Make it yours</h2>
+      </div>
+      <span class="meta-badge">9:16 Studio</span>
+    </div>
+
+    <div class="editor-grid">
+      <div class="editor-controls">
+        <label>Title<input id="title" maxlength="18" placeholder="2026"></label>
+        <label>Subtitle<input id="subtitle" maxlength="34" value="on the road in Sri Lanka"></label>
+        <div class="row two">
+          <label>Map style<select id="theme"><option value="dark">Night</option><option value="fiord">Ocean blue</option><option value="liberty">Daylight</option></select></label>
+          <label>Length<select id="length"><option value="30">30 s · Status</option><option value="45">45 s</option><option value="60" selected>60 s · Reels</option><option value="90">90 s</option></select></label>
+        </div>
+        <div class="row two">
+          <label>Music<select id="music"><option value="drive">Road drive</option><option value="calm">Calm</option><option value="file">My own song</option><option value="none">No music</option></select></label>
+          <label class="check field-check"><input type="checkbox" id="follow" checked> Close camera on long trips</label>
+        </div>
+        <div class="music-row">
+          <button class="btn small with-icon" id="testMusic" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span id="testMusicText">Test music</span>
+          </button>
+          <span class="song-label" id="songName">Built-in soundtrack ready</span>
+        </div>
+        <input type="file" id="song" accept="audio/*" class="hidden">
+
+        <div class="row action-row">
+          <button class="btn with-icon" id="preview" type="button">▶ Preview</button>
+          <button class="btn primary with-icon" id="make" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="15" height="16" rx="2"/><path d="m17 10 5-3v10l-5-3z"/></svg>
+            Create video
+          </button>
+        </div>
+        <p id="studioStatus" class="status" role="status"></p>
+        <div id="progress" class="hidden"><div class="bar"><i></i></div><p></p><button class="btn small" id="cancel" type="button">Cancel</button></div>
+      </div>
+
+      <div class="editor-preview">
+        <div class="stage">
+          <div class="stage-screen">
+            <canvas id="view" width="540" height="960"></canvas>
+            <div class="stage-empty" id="stageEmpty" aria-hidden="true">
+              <span class="stage-play">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </span>
+              <b>9:16 Live Preview</b>
+              <small>Tap Preview to animate your routes</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Your video is ready (shown after export) -->
+  <section class="card hidden" id="result" aria-labelledby="step4Title">
+    <div class="card-head">
+      <div>
+        <p class="step-label is-done">Ready to post</p>
+        <h2 id="step4Title">Your video is ready</h2>
+      </div>
+      <span class="meta-badge is-teal">MP4 Export</span>
+    </div>
+
+    <div class="result-grid">
+      <div class="result-media">
+        <div class="stage"><video id="video" controls playsinline loop></video></div>
+      </div>
+      <div class="result-actions">
+        <p class="result-copy">Post your finished 9:16 travel reel straight to your favorite platform, or save a high-quality copy to your device.</p>
+        <div class="share">
+          <button data-app="whatsapp" class="wa" type="button">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.01c-.25.7-1.45 1.33-2 1.41-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.08 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37l.57.01c.18 0 .43-.07.68.52.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.17 1.42Z"/></svg>
+            <span>WhatsApp Status</span>
+          </button>
+          <button data-app="instagram" class="ig" type="button">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span>Instagram Reels</span>
+          </button>
+          <button data-app="facebook" class="fb" type="button">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.75l.41-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.12c-.29-.04-1.3-.12-2.47-.12-2.44 0-4.12 1.49-4.12 4.23v2.37H7.44v3.2h2.76V22h3.3Z"/></svg>
+            <span>Facebook Reels</span>
+          </button>
+          <button data-app="other" class="more" type="button">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span>More apps…</span>
+          </button>
+        </div>
+        <a class="btn primary wide with-icon" id="download">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download video
+        </a>
+        <p id="shareHelp" class="status" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Share Roadreel (upgraded with auto-generated picture + logos) -->
+  <section class="card invite" id="share" aria-labelledby="shareTitle">
+    <div class="card-head">
+      <div>
+        <p class="step-label">Spread the road</p>
+        <h2 id="shareTitle">Share Roadreel with friends</h2>
+      </div>
+      <span class="meta-badge" id="counter">Auto-card ready</span>
+    </div>
+
+    <div class="invite-grid">
+      <div class="share-visual">
+        <div class="share-canvas-wrap">
+          <img id="shareFallbackImg" src="assets/og-share.jpg" alt="Roadreel preview — Turn your year of travel into a cinematic 9:16 reel">
+          <canvas id="shareCardCanvas" width="1200" height="630" class="hidden" aria-label="Auto-generated Roadreel website preview card"></canvas>
+        </div>
+        <div class="share-visual-caption">
+          <span>Original website preview · separate 9:16 photo for sharing</span>
+          <button class="text-btn" id="saveCardBtn" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download 9:16 image
+          </button>
+        </div>
+      </div>
+
+      <div class="invite-body">
+        <p class="invite-copy">Create a vertical 9:16 photo automatically. Share buttons send the photo and website link together when your browser supports image sharing.</p>
+
+        <button class="btn primary wide with-icon" id="shareCardBtn" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share 9:16 photo + link
+        </button>
+
+        <div class="social-grid">
+          <button class="social-btn s-wa" id="inviteWa" type="button">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.01c-.25.7-1.45 1.33-2 1.41-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.08 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37l.57.01c.18 0 .43-.07.68.52.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.17 1.42Z"/></svg>
+            <span>WhatsApp</span>
+          </button>
+          <button class="social-btn s-fb" id="inviteFb" type="button">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.75l.41-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.12c-.29-.04-1.3-.12-2.47-.12-2.44 0-4.12 1.49-4.12 4.23v2.37H7.44v3.2h2.76V22h3.3Z"/></svg>
+            <span>Facebook</span>
+          </button>
+          <button class="social-btn s-x" id="inviteX" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.24l-4.88-6.39L6.49 22H3.38l7.24-8.28L2.97 2h6.4l4.41 5.83L18.9 2Zm-1.09 18h1.72L8.43 3.9H6.59L17.81 20Z"/></svg>
+            <span>Post on X</span>
+          </button>
+          <button class="social-btn s-copy" id="copyLink" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copyLinkText">Copy link</span>
+          </button>
+        </div>
+        <p class="status share-note" id="inviteStatus" role="status"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="picker">
+  <div class="pickHead">
+    <div>
+      <b>Add a memorable trip</b>
+      <small class="pick-sub" id="pickStopCount">0 locations pinned · tap 2 to 12+ stops along your route</small>
+    </div>
+    <button class="btn small" id="pickClose" type="button" aria-label="Close map picker">✕</button>
+  </div>
+  <div id="pickMap"></div>
+  <div class="pickForm">
+    <div class="row three">
+      <label>Month<select id="pMonth">
+        <option value="0">January</option><option value="1">February</option><option value="2">March</option>
+        <option value="3">April</option><option value="4">May</option><option value="5">June</option>
+        <option value="6">July</option><option value="7">August</option><option value="8">September</option>
+        <option value="9">October</option><option value="10">November</option><option value="11">December</option>
+      </select></label>
+      <label>Trip name<input id="pName" maxlength="30" placeholder="Kandy weekend"></label>
+      <label>Date<input id="pDate" type="date"></label>
+    </div>
+    <label class="check"><input type="checkbox" id="pRoads" checked> Follow roads <small>(sends these points to the free OSRM demo server)</small></label>
+    <label class="check"><input type="checkbox" id="pBack" checked> Came back the same way</label>
+    <div class="row action-row picker-actions">
+      <button class="btn small" id="pUndo" type="button">Undo</button>
+      <button class="btn small" id="pClear" type="button">Clear pins</button>
+      <button class="btn small" id="pSkipMonth" type="button">Skip this month</button>
+      <button class="btn primary small" id="pSave" type="button">Save trip</button>
+    </div>
+    <p class="status" id="pStatus"></p>
+  </div>
+</dialog>
+
+<div id="renderMap" aria-hidden="true"></div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark mini" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="#0f151f" stroke="#f2b85c" stroke-opacity=".55" stroke-width="2.5"/>
+          <path d="M17.5 50C15.5 39 34 38 36.5 27.5C38 20.5 31 18.5 29 14" stroke="url(#rrFootGrad)" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="42.5" cy="17.5" r="5" fill="#f2b85c"/>
+          <defs><linearGradient id="rrFootGrad" x1="12" y1="54" x2="48" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#4ec5d4"/><stop offset="1" stop-color="#f2b85c"/></linearGradient></defs>
+        </svg>
+      </span>
+      <strong>ROADREEL</strong>
+    </div>
+    <p class="footer-tagline">Made for the miles, moments &amp; memories.</p>
+    <p class="creator">
+      <span>Designed &amp; built by</span>
+      <a class="creator-link" href="https://github.com/nipunchamu" target="_blank" rel="noopener noreferrer" aria-label="Nipun Chamuditha on GitHub">
+        <svg class="gh-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
+        <span>Nipun Chamuditha</span>
+        <svg class="ext-arrow" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+      </a>
+    </p>
+    <small>Map © OpenStreetMap contributors · Tiles by OpenFreeMap · Built with MapLibre</small>
+  </div>
+</footer>
+
+<script src="lib/maplibre-gl.js"></script>
+<script src="lib/mp4-muxer.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="media.js"></script>
+<script src="assets/share-photos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

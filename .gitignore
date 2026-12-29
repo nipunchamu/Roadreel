@@ -1,0 +1,27 @@
+# Local environment files and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# Local development files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies and build output (if added in future)
+node_modules/
+dist/
+build/
+
+# Personal Google Maps Timeline exports and generated videos
+*Timeline*.json
+*Timeline*.zip
+*Timeline*.csv
+*.mp4
+*.mov
