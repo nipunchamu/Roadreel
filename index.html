@@ -232,6 +232,12 @@
       <label>Year<select id="year"></select></label>
       <label class="check field-check"><input type="checkbox" id="local"> Include local travel</label>
     </div>
+    <!-- Follow roads across gaps in automatically detected trips -->
+<label class="check">
+    <input type="checkbox" id="roads">
+    Follow roads across gaps
+    <small>(sends only the gap end points to the free OSRM demo server)</small>
+</label>
    <label class="check">
     <input type="checkbox" id="pRoads">
     Follow roads
